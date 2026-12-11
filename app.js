@@ -27,6 +27,7 @@
     $$("[data-go]").forEach((node) => {
       node.textContent = get("nav")[node.dataset.go];
     });
+    tabs.forEach((tab) => { tab.textContent = get(`nav.${tab.dataset.tab}`); });
     langToggle.textContent = get("nav.lang");
     $("#header-join").textContent = get("nav.join");
     $("#hero-join").textContent = get("home.join");
