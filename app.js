@@ -1,0 +1,228 @@
+(() => {
+  "use strict";
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const langToggle = $("#lang-toggle");
+  const tabs = $$(".tab");
+  const panels = $$(".panel");
+  const indicator = $(".tab-indicator");
+
+  let lang = localStorage.getItem("tzd-lang") === "en" ? "en" : "ru";
+
+  const get = (path) => path.split(".").reduce((obj, key) => (obj ? obj[key] : undefined), I18N[lang]);
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function renderStaticText() {
+    $$("[data-i18n]").forEach((node) => {
+      const value = get(node.dataset.i18n);
+      if (value !== undefined) node.textContent = value;
+    });
+    $$("[data-go]").forEach((node) => {
+      node.textContent = get("nav")[node.dataset.go];
+    });
+    langToggle.textContent = get("nav.lang");
+    $("#header-join").textContent = get("nav.join");
+    $("#hero-join").textContent = get("home.join");
+  }
+
+  function renderNotes() {
+    const host = $("#home-notes");
+    host.replaceChildren();
+    get("home.notes").forEach((note, i) => {
+      const card = el("article", "note reveal");
+      card.append(el("h3", "note-title", note.title), el("p", "note-text", note.text));
+      card.style.animationDelay = `${i * 70}ms`;
+      host.append(card);
+    });
+  }
+
+  function renderStaff() {
+    const host = $("#staff-grid");
+    host.replaceChildren();
+    const roleNames = get("team.roles");
+    STAFF.forEach((person, i) => {
+      const card = el("article", "staff-card reveal");
+      card.style.animationDelay = `${i * 70}ms`;
+      const top = el("div", "staff-top");
+      if (person.avatar) {
+        const img = el("img", "avatar");
+        img.src = person.avatar;
+        img.alt = person.name;
+        img.loading = "lazy";
+        img.addEventListener("error", () => {
+          const fallback = el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase());
+          img.replaceWith(fallback);
+        });
+        top.append(img);
+      } else {
+        top.append(el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase()));
+      }
+      const info = el("div");
+      info.append(el("div", "staff-name", person.name), el("div", "staff-handle", `@${person.handle}`));
+      top.append(info);
+      const tags = el("div", "role-tags");
+      person.roles.forEach((role) => tags.append(el("span", "role-tag", roleNames[role] || role)));
+      card.append(top, tags);
+      host.append(card);
+    });
+  }
+
+  function renderHierarchy() {
+    const host = $("#hierarchy-grid");
+    host.replaceChildren();
+    get("team.groups").forEach((group, i) => {
+      const box = el("div", "hierarchy-group reveal");
+      box.style.animationDelay = `${i * 60}ms`;
+      box.append(el("h4", null, group.title));
+      const list = el("ul", "chip-list");
+      group.items.forEach((item) => list.append(el("li", null, item)));
+      box.append(list);
+      host.append(box);
+    });
+  }
+
+  function renderRules() {
+    const host = $("#rules-grid");
+    host.replaceChildren();
+    get("rules.sections").forEach((section, i) => {
+      const card = el("article", "rule-card reveal");
+      card.style.animationDelay = `${i * 60}ms`;
+      const head = el("div", "rule-head");
+      head.append(el("span", "rule-num", String(i + 1).padStart(2, "0")), el("h3", "rule-title", section.title));
+      const list = el("ul", "rule-list");
+      section.items.forEach((item) => {
+        const li = el("li");
+        li.append(el("div", "rule-item-title", item.t), el("p", "rule-item-desc", item.d));
+        list.append(li);
+      });
+      card.append(head, list);
+      host.append(card);
+    });
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    renderStaticText();
+    renderNotes();
+    renderStaff();
+    renderHierarchy();
+    renderRules();
+    requestAnimationFrame(moveIndicator);
+  }
+
+  function moveIndicator() {
+    const active = tabs.find((tab) => tab.classList.contains("is-active"));
+    if (!active) return;
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+  }
+
+  function activate(name, push = true) {
+    if (!["home", "team", "rules"].includes(name)) name = "home";
+    tabs.forEach((tab) => {
+      const on = tab.dataset.tab === name;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", String(on));
+    });
+    panels.forEach((panel) => panel.classList.toggle("is-active", panel.id === `panel-${name}`));
+    moveIndicator();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (push && location.hash !== `#${name}`) history.pushState(null, "", `#${name}`);
+  }
+
+  tabs.forEach((tab) => tab.addEventListener("click", () => activate(tab.dataset.tab)));
+  $$("[data-go]").forEach((btn) => btn.addEventListener("click", () => activate(btn.dataset.go)));
+  langToggle.addEventListener("click", () => {
+    lang = lang === "ru" ? "en" : "ru";
+    localStorage.setItem("tzd-lang", lang);
+    render();
+  });
+  window.addEventListener("resize", moveIndicator);
+  window.addEventListener("popstate", () => activate(location.hash.slice(1), false));
+
+  /* Soft purple cursor glow */
+  (() => {
+    const canvas = $("#cursor-glow");
+    if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) {
+      if (canvas) canvas.remove();
+      return;
+    }
+    const ctx = canvas.getContext("2d");
+    let dpr = 1;
+    let w = 0;
+    let h = 0;
+    let active = false;
+    let alpha = 0;
+    const pointer = { x: -200, y: -200 };
+    const follower = { x: -200, y: -200 };
+    const trail = [];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      if (!active) {
+        follower.x = pointer.x;
+        follower.y = pointer.y;
+      }
+      active = true;
+      if (trail.length === 0 || Math.hypot(pointer.x - trail[trail.length - 1].x, pointer.y - trail[trail.length - 1].y) > 14) {
+        trail.push({ x: pointer.x, y: pointer.y, life: 1, r: 12 + Math.random() * 10 });
+        if (trail.length > 22) trail.shift();
+      }
+    }, { passive: true });
+
+    window.addEventListener("pointerleave", () => { active = false; });
+
+    function blob(x, y, radius, a) {
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, `rgba(167, 139, 250, ${a})`);
+      gradient.addColorStop(0.35, `rgba(109, 40, 217, ${a * 0.6})`);
+      gradient.addColorStop(1, "rgba(109, 40, 217, 0)");
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      alpha += ((active ? 1 : 0) - alpha) * 0.05;
+      follower.x += (pointer.x - follower.x) * 0.14;
+      follower.y += (pointer.y - follower.y) * 0.14;
+      if (alpha > 0.01) {
+        blob(follower.x, follower.y, 58, 0.11 * alpha);
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const p = trail[i];
+          p.life -= 0.022;
+          if (p.life <= 0) { trail.splice(i, 1); continue; }
+          blob(p.x, p.y, p.r * p.life + 6, 0.075 * p.life * alpha);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  render();
+  activate(location.hash.slice(1), false);
+})();

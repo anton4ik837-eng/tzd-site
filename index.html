@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070d">
+  <meta name="description" content="Theme Zero Digit — osu! community. Team, rules and a place to play.">
+  <title>Theme Zero Digit — osu! community</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="cursor-glow" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Theme Zero Digit — home">
+      <span class="brand-mark">TZD</span>
+      <span class="brand-name">Theme Zero Digit</span>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab is-active" role="tab" aria-selected="true" data-tab="home"></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="team"></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="rules"></button>
+      <span class="tab-indicator" aria-hidden="true"></span>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language"></button>
+      <a class="btn btn-small" id="header-join" href="https://discord.gg/pVczcAMk8" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HOME -->
+    <section class="panel is-active" id="panel-home" role="tabpanel">
+      <div class="hero">
+        <p class="kicker" data-i18n="home.kicker"></p>
+        <h1 class="hero-title" data-i18n="home.title"></h1>
+        <p class="hero-lead" data-i18n="home.lead"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="hero-join" href="https://discord.gg/pVczcAMk8" target="_blank" rel="noopener noreferrer"></a>
+          <button class="btn btn-quiet" type="button" data-go="rules"></button>
+        </div>
+        <p class="hero-note" data-i18n="home.footer"></p>
+      </div>
+
+      <div class="notes" id="home-notes"></div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="panel" id="panel-team" role="tabpanel">
+      <div class="section-head">
+        <p class="kicker" data-i18n="team.kicker"></p>
+        <h2 class="section-title" data-i18n="team.title"></h2>
+        <p class="section-lead" data-i18n="team.lead"></p>
+      </div>
+      <div class="staff-grid" id="staff-grid"></div>
+      <div class="hierarchy">
+        <h3 class="hierarchy-title" data-i18n="team.hierarchy"></h3>
+        <div class="hierarchy-grid" id="hierarchy-grid"></div>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section class="panel" id="panel-rules" role="tabpanel">
+      <div class="section-head">
+        <p class="kicker" data-i18n="rules.kicker"></p>
+        <h2 class="section-title" data-i18n="rules.title"></h2>
+        <p class="section-lead" data-i18n="rules.lead"></p>
+      </div>
+      <div class="rules-grid" id="rules-grid"></div>
+      <p class="rules-agree" data-i18n="rules.agree"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Theme Zero Digit</span>
+    <a href="https://discord.gg/pVczcAMk8" target="_blank" rel="noopener noreferrer">pVczcAMk8</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
