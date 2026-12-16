@@ -8,6 +8,7 @@
   const panels = $$(".panel");
   const indicator = $(".tab-indicator");
   const PLANS_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/plans";
+  const ADMIN_URL = "https://osu-verify-callback.anton4ik837.workers.dev/admin";
 
   let lang = localStorage.getItem("tzd-lang") === "en" ? "en" : "ru";
 
@@ -139,9 +140,20 @@
       card.append(el("p", "plan-text", plan.text || ""));
       const meta = el("div", "plan-meta");
       if (plan.author) meta.append(el("span", "plan-author", `${get("plans.by")} ${plan.author}`));
-      const when = plan.accepted_at ? new Date(plan.accepted_at) : null;
-      if (when && !Number.isNaN(when.getTime())) meta.append(el("span", "plan-date", dateFmt.format(when)));
+      const done = plan.status === "implemented";
+      if (done) meta.append(el("span", "plan-status", get("plans.done")));
+      const when = done ? (plan.implemented_at || plan.accepted_at) : plan.accepted_at;
+      const date = when ? new Date(when) : null;
+      if (date && !Number.isNaN(date.getTime())) meta.append(el("span", "plan-date", dateFmt.format(date)));
       if (meta.childNodes.length) card.append(meta);
+      // Закрыть план может только администратор — кнопка ведёт в панель с Discord-логином.
+      if (!done && plan.id) {
+        const link = el("a", "plan-close", get("plans.close"));
+        link.href = `${ADMIN_URL}?plan=${encodeURIComponent(plan.id)}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        card.append(link);
+      }
       host.append(card);
     });
   }

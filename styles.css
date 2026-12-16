@@ -255,6 +255,13 @@ button { font: inherit; color: inherit; }
   color: var(--dim); font-size: 12px;
 }
 .plans-empty { color: var(--muted); font-size: 15px; padding: 6px 0 44px; }
+.plan-status { color: #57f287; font-weight: 700; }
+.plan-close {
+  display: inline-block; margin-top: 12px; padding: 7px 12px;
+  border: 1px solid var(--line); border-radius: 10px;
+  color: var(--text); font-size: 12px; text-decoration: none;
+}
+.plan-close:hover { border-color: var(--accent); color: var(--accent); }
 
 .section-head { padding: 64px 0 34px; max-width: 700px; }
 .section-title {

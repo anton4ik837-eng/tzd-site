@@ -133,6 +133,8 @@ const I18N = {
       by: "Идея от",
       loading: "Загружаем планы…",
       empty: "Пока пусто: принятые предложения появятся здесь после рассмотрения.",
+      done: "✅ Реализовано",
+      close: "Отметить реализованным →",
     },
   },
   en: {
@@ -244,6 +246,8 @@ const I18N = {
       by: "Idea by",
       loading: "Loading plans…",
       empty: "Nothing here yet: accepted suggestions will appear here after review.",
+      done: "✅ Implemented",
+      close: "Mark as implemented →",
     },
   },
 };
