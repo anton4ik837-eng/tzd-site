@@ -25,7 +25,7 @@ const STAFF = [
 
 const I18N = {
   ru: {
-    nav: { home: "Главная", team: "Состав", rules: "Правила", join: "Discord", lang: "EN" },
+    nav: { home: "Главная", team: "Состав", rules: "Правила", plans: "Планы", join: "Discord", lang: "EN" },
     home: {
       kicker: "THEME ZERO DIGIT  ·  OSU! COMMUNITY",
       title: "Меньше шума.\nБольше игры.",
@@ -126,9 +126,17 @@ const I18N = {
         },
       ],
     },
+    plans: {
+      kicker: "ЧТО ДАЛЬШЕ",
+      title: "Планы",
+      lead: "Предложения участников, которые администрация приняла и взяла в работу. Появилась идея? Предложи свою боту AURA на сервере — лучшие попадут сюда.",
+      by: "Идея от",
+      loading: "Загружаем планы…",
+      empty: "Пока пусто: принятые предложения появятся здесь после рассмотрения.",
+    },
   },
   en: {
-    nav: { home: "Home", team: "Team", rules: "Rules", join: "Discord", lang: "RU" },
+    nav: { home: "Home", team: "Team", rules: "Rules", plans: "Plans", join: "Discord", lang: "RU" },
     home: {
       kicker: "THEME ZERO DIGIT  ·  OSU! COMMUNITY",
       title: "Less noise.\nMore play.",
@@ -228,6 +236,14 @@ const I18N = {
           ],
         },
       ],
+    },
+    plans: {
+      kicker: "WHAT'S NEXT",
+      title: "Plans",
+      lead: "Member suggestions the staff accepted and took into work. Got an idea? Suggest it to the AURA bot on the server — the best ones land here.",
+      by: "Idea by",
+      loading: "Loading plans…",
+      empty: "Nothing here yet: accepted suggestions will appear here after review.",
     },
   },
 };

@@ -7,6 +7,7 @@
   const tabs = $$(".tab");
   const panels = $$(".panel");
   const indicator = $(".tab-indicator");
+  const PLANS_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/plans";
 
   let lang = localStorage.getItem("tzd-lang") === "en" ? "en" : "ru";
 
@@ -108,6 +109,57 @@
     });
   }
 
+  let plansData = null;
+  let plansLoading = false;
+
+  function renderPlans() {
+    const host = $("#plans-grid");
+    const empty = $("#plans-empty");
+    if (!host || !empty) return;
+    host.replaceChildren();
+    if (plansData === null) {
+      empty.hidden = false;
+      empty.textContent = get("plans.loading");
+      return;
+    }
+    if (!plansData.length) {
+      empty.hidden = false;
+      empty.textContent = get("plans.empty");
+      return;
+    }
+    empty.hidden = true;
+    const dateFmt = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "ru-RU", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+    plansData.forEach((plan, i) => {
+      const card = el("article", "note plan-card reveal");
+      card.style.animationDelay = `${i * 70}ms`;
+      card.append(el("p", "plan-text", plan.text || ""));
+      const meta = el("div", "plan-meta");
+      if (plan.author) meta.append(el("span", "plan-author", `${get("plans.by")} ${plan.author}`));
+      const when = plan.accepted_at ? new Date(plan.accepted_at) : null;
+      if (when && !Number.isNaN(when.getTime())) meta.append(el("span", "plan-date", dateFmt.format(when)));
+      if (meta.childNodes.length) card.append(meta);
+      host.append(card);
+    });
+  }
+
+  async function loadPlans() {
+    if (plansData !== null || plansLoading) return;
+    plansLoading = true;
+    try {
+      const response = await fetch(PLANS_API);
+      const json = await response.json();
+      plansData = json && Array.isArray(json.plans) ? json.plans : [];
+    } catch {
+      plansData = [];
+    }
+    plansLoading = false;
+    renderPlans();
+  }
+
   function render() {
     document.documentElement.lang = lang;
     renderStaticText();
@@ -115,6 +167,8 @@
     renderStaff();
     renderHierarchy();
     renderRules();
+    renderPlans();
+    loadPlans();
     requestAnimationFrame(moveIndicator);
   }
 
@@ -126,7 +180,8 @@
   }
 
   function activate(name, push = true) {
-    if (!["home", "team", "rules"].includes(name)) name = "home";
+    if (!["home", "team", "rules", "plans"].includes(name)) name = "home";
+    if (name === "plans") loadPlans();
     tabs.forEach((tab) => {
       const on = tab.dataset.tab === name;
       tab.classList.toggle("is-active", on);
