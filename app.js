@@ -146,11 +146,12 @@
     });
   }
 
-  async function loadPlans() {
-    if (plansData !== null || plansLoading) return;
+  async function loadPlans(force = false) {
+    // Принудительный перезапрос при открытии вкладки: принятые планы не должны прятаться в кэше открытой страницы.
+    if ((!force && plansData !== null) || plansLoading) return;
     plansLoading = true;
     try {
-      const response = await fetch(PLANS_API);
+      const response = await fetch(PLANS_API, { cache: "no-store" });
       const json = await response.json();
       plansData = json && Array.isArray(json.plans) ? json.plans : [];
     } catch {
@@ -181,7 +182,7 @@
 
   function activate(name, push = true) {
     if (!["home", "team", "rules", "plans"].includes(name)) name = "home";
-    if (name === "plans") loadPlans();
+    if (name === "plans") loadPlans(true);
     tabs.forEach((tab) => {
       const on = tab.dataset.tab === name;
       tab.classList.toggle("is-active", on);
