@@ -25,7 +25,20 @@ const STAFF = [
 
 const I18N = {
   ru: {
-    nav: { home: "Главная", team: "Состав", rules: "Правила", plans: "Планы", join: "Discord", lang: "EN" },
+    nav: { home: "Главная", team: "Состав", rules: "Правила", plans: "Планы", support: "Написать админам", join: "Discord", lang: "EN" },
+    support: {
+      kicker: "СВЯЗЬ С АДМИНИСТРАЦИЕЙ",
+      title: "Написать админам",
+      lead: "Вопрос, жалоба или идея — напиши сюда. Админ или модератор возьмёт твоё сообщение в работу и ответит. Ссылка-тикет ниже — сохрани её, чтобы вернуться к ответу.",
+      name: "Как к тебе обращаться",
+      text: "Твоё сообщение",
+      send: "Отправить",
+      hint: "Не публикуй в сообщении пароли и личные данные. Ответ придёт по этой же ссылке — просто сохрани её.",
+      reply: "Дополнительное сообщение",
+      new: "Новое сообщение",
+      sent: "Отправлено! Сохрани ссылку ниже — по ней ты увидишь ответ.",
+      closed: "Тикет закрыт. Ответа больше не будет.",
+    },
     home: {
       kicker: "THEME ZERO DIGIT  ·  OSU! COMMUNITY",
       title: "Меньше шума.\nБольше игры.",
@@ -138,7 +151,20 @@ const I18N = {
     },
   },
   en: {
-    nav: { home: "Home", team: "Team", rules: "Rules", plans: "Plans", join: "Discord", lang: "RU" },
+    nav: { home: "Home", team: "Team", rules: "Rules", plans: "Plans", support: "Message staff", join: "Discord", lang: "RU" },
+    support: {
+      kicker: "CONTACT THE STAFF",
+      title: "Message the staff",
+      lead: "A question, report or idea — write it here. An admin or moderator will pick it up and reply. Save the ticket link below to come back to the answer.",
+      name: "Your name",
+      text: "Your message",
+      send: "Send",
+      hint: "Don't include passwords or personal data. The reply will appear at this same link — just save it.",
+      reply: "Follow-up message",
+      new: "New message",
+      sent: "Sent! Save the link below to see the reply.",
+      closed: "This ticket is closed. No more replies.",
+    },
     home: {
       kicker: "THEME ZERO DIGIT  ·  OSU! COMMUNITY",
       title: "Less noise.\nMore play.",

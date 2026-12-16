@@ -23,6 +23,7 @@
       <button class="tab" role="tab" aria-selected="false" data-tab="team"></button>
       <button class="tab" role="tab" aria-selected="false" data-tab="rules"></button>
       <button class="tab" role="tab" aria-selected="false" data-tab="plans"></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="support"></button>
       <span class="tab-indicator" aria-hidden="true"></span>
     </nav>
 
@@ -84,6 +85,34 @@
       <div class="plans-grid" id="plans-grid"></div>
       <p class="plans-empty" id="plans-empty" hidden></p>
     </section>
+    <!-- SUPPORT -->
+    <section class="panel" id="panel-support" role="tabpanel">
+      <div class="section-head">
+        <p class="kicker" data-i18n="support.kicker"></p>
+        <h2 class="section-title" data-i18n="support.title"></h2>
+        <p class="section-lead" data-i18n="support.lead"></p>
+      </div>
+      <div id="support-new">
+        <form class="support-form" id="support-form">
+          <label class="support-label" for="support-name" data-i18n="support.name"></label>
+          <input id="support-name" class="support-input" maxlength="64" autocomplete="nickname" placeholder=" ">
+          <label class="support-label" for="support-text" data-i18n="support.text"></label>
+          <textarea id="support-text" class="support-input" rows="5" maxlength="4000" required placeholder=" "></textarea>
+          <button class="btn btn-primary" type="submit" data-i18n="support.send"></button>
+          <p class="support-hint" data-i18n="support.hint"></p>
+        </form>
+      </div>
+      <div id="support-ticket" hidden>
+        <p class="support-hint" id="support-ticket-status"></p>
+        <div id="support-messages" class="support-messages"></div>
+        <form class="support-form" id="support-reply-form">
+          <label class="support-label" for="support-reply" data-i18n="support.reply"></label>
+          <textarea id="support-reply" class="support-input" rows="3" maxlength="4000" required placeholder=" "></textarea>
+          <button class="btn btn-primary" type="submit" data-i18n="support.send"></button>
+        </form>
+        <button class="btn btn-quiet" id="support-new-btn" type="button" data-i18n="support.new"></button>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -92,6 +121,7 @@
   </footer>
 
   <script src="data.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="https://osu-verify-callback.anton4ik837.workers.dev/voice-assistant.js?v=1"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

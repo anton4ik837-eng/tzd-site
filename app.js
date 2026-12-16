@@ -9,6 +9,7 @@
   const indicator = $(".tab-indicator");
   const PLANS_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/plans";
   const ADMIN_URL = "https://osu-verify-callback.anton4ik837.workers.dev/admin";
+  const SUPPORT_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/support";
 
   let lang = localStorage.getItem("tzd-lang") === "en" ? "en" : "ru";
 
@@ -193,7 +194,7 @@
   }
 
   function activate(name, push = true) {
-    if (!["home", "team", "rules", "plans"].includes(name)) name = "home";
+    if (!["home", "team", "rules", "plans", "support"].includes(name)) name = "home";
     if (name === "plans") loadPlans(true);
     tabs.forEach((tab) => {
       const on = tab.dataset.tab === name;
@@ -291,6 +292,115 @@
     }
     requestAnimationFrame(frame);
   })();
+
+  // ---- Связь с админами: тикет с секретной ссылкой ----
+  let ticket = null;
+  let ticketPoll = null;
+
+  function supportFetch(path, options = {}) {
+    return fetch(`${SUPPORT_API}${path}`, {
+      ...options,
+      headers: { "content-type": "application/json", ...(options.headers || {}) },
+    }).then(async (r) => {
+      const json = await r.json().catch(() => ({}));
+      if (!r.ok || json.error) throw new Error(json.error || `HTTP ${r.status}`);
+      return json;
+    });
+  }
+
+  function ticketUrl(t) {
+    const u = new URL(location.href);
+    u.search = "";
+    u.hash = "";
+    u.searchParams.set("ticket", t.id);
+    u.searchParams.set("t", t.token);
+    u.hash = "support";
+    return u.toString();
+  }
+
+  function showTicketView(t) {
+    ticket = t;
+    $("#support-new").hidden = true;
+    $("#support-ticket").hidden = false;
+    renderTicket();
+    if (ticketPoll) clearInterval(ticketPoll);
+    ticketPoll = setInterval(renderTicket, 15000);
+  }
+
+  async function renderTicket() {
+    if (!ticket) return;
+    try {
+      const data = await supportFetch(`?ticket=${encodeURIComponent(ticket.id)}&t=${encodeURIComponent(ticket.token)}`);
+      const status = $("#support-ticket-status");
+      status.textContent = data.status === "closed"
+        ? `${get("support.closed")} ${ticketUrl(ticket)}`
+        : `${get("support.sent")} ${ticketUrl(ticket)}`;
+      $("#support-messages").replaceChildren(...(data.messages || []).map((m) => {
+        const row = el("div", `support-msg ${m.side === "staff" ? "staff" : "author"}`);
+        row.append(el("div", "support-msg-who", m.side === "staff" ? (m.name || "AURA staff") : (m.name || get("support.name"))), el("p", "", m.text));
+        return row;
+      }));
+      const closed = data.status === "closed";
+      $("#support-reply-form").hidden = closed;
+    } catch (e) {
+      $("#support-ticket-status").textContent = e.message || "Ошибка загрузки тикета";
+    }
+  }
+
+  async function submitSupport(e) {
+    e.preventDefault();
+    const text = $("#support-text").value.trim();
+    if (!text) return;
+    const btn = e.target.querySelector("button[type=submit]");
+    if (btn) btn.disabled = true;
+    try {
+      const t = await supportFetch("", {
+        method: "POST",
+        body: JSON.stringify({ name: $("#support-name").value.trim(), text }),
+      });
+      history.replaceState(null, "", ticketUrl(t));
+      showTicketView(t);
+      $("#support-text").value = "";
+    } catch (err) {
+      alert(err.message || "Не удалось отправить сообщение");
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function submitSupportReply(e) {
+    e.preventDefault();
+    if (!ticket) return;
+    const text = $("#support-reply").value.trim();
+    if (!text) return;
+    try {
+      await supportFetch("/reply", {
+        method: "POST",
+        body: JSON.stringify({ ticket: ticket.id, token: ticket.token, text }),
+      });
+      $("#support-reply").value = "";
+      renderTicket();
+    } catch (err) {
+      alert(err.message || "Не удалось отправить сообщение");
+    }
+  }
+
+  if ($("#support-form")) $("#support-form").addEventListener("submit", submitSupport);
+  if ($("#support-reply-form")) $("#support-reply-form").addEventListener("submit", submitSupportReply);
+  if ($("#support-new-btn")) $("#support-new-btn").addEventListener("click", () => {
+    ticket = null;
+    if (ticketPoll) { clearInterval(ticketPoll); ticketPoll = null; }
+    $("#support-ticket").hidden = true;
+    $("#support-new").hidden = false;
+    const u = new URL(location.href);
+    u.search = "";
+    u.hash = "support";
+    history.replaceState(null, "", u.toString());
+  });
+
+  const params = new URLSearchParams(location.search);
+  const ticketId = params.get("ticket");
+  const ticketToken = params.get("t");
+  if (ticketId && ticketToken) showTicketView({ id: ticketId, token: ticketToken });
 
   render();
   activate(location.hash.slice(1), false);
