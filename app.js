@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  // ВРЕМЕННО: тикеты закрыты из-за лимитов D1. Вернуть true — всё вернётся.
+  const SUPPORT_ENABLED = false;
+
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
   const langToggle = $("#lang-toggle");
@@ -10,6 +13,13 @@
   const PLANS_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/plans";
   const ADMIN_URL = "https://osu-verify-callback.anton4ik837.workers.dev/admin";
   const SUPPORT_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/support";
+
+  if (!SUPPORT_ENABLED) {
+    const supportTab = document.querySelector('[data-tab="support"]');
+    const supportPanel = document.getElementById("panel-support");
+    if (supportTab) supportTab.hidden = true;
+    if (supportPanel) supportPanel.hidden = true;
+  }
 
   let lang = localStorage.getItem("tzd-lang") === "en" ? "en" : "ru";
 
@@ -293,6 +303,7 @@
     requestAnimationFrame(frame);
   })();
 
+  if (SUPPORT_ENABLED) {
   // ---- Связь с админами: тикет с секретной ссылкой ----
   let ticket = null;
   let ticketPoll = null;
@@ -401,6 +412,7 @@
   const ticketId = params.get("ticket");
   const ticketToken = params.get("t");
   if (ticketId && ticketToken) showTicketView({ id: ticketId, token: ticketToken });
+  }
 
   render();
   activate(location.hash.slice(1), false);
