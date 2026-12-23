@@ -7,6 +7,8 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
   const langToggle = $("#lang-toggle");
+  const themeToggle = $("#theme-toggle");
+  const THEME_KEY = "tzd-theme";
   const tabs = $$(".tab");
   const panels = $$(".panel");
   const indicator = $(".tab-indicator");
@@ -49,6 +51,23 @@
     return node;
   }
 
+  function updateThemeLabel() {
+    if (!themeToggle) return;
+    const dark = document.documentElement.dataset.theme === "dark";
+    const label = get(dark ? "nav.themeLight" : "nav.themeDark");
+    themeToggle.textContent = label;
+    themeToggle.setAttribute("aria-label", label);
+  }
+
+  function applyTheme(theme, persist) {
+    const next = theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", next === "dark" ? "#10131c" : "#f2efe6");
+    if (persist) localStorage.setItem(THEME_KEY, next);
+    updateThemeLabel();
+  }
+
   function renderStaticText() {
     $$("[data-i18n]").forEach((node) => {
       const value = get(node.dataset.i18n);
@@ -59,6 +78,7 @@
     });
     tabs.forEach((tab) => { tab.textContent = get(`nav.${tab.dataset.tab}`); });
     langToggle.textContent = get("nav.lang");
+    updateThemeLabel();
     $("#header-join").textContent = get("nav.join");
     $("#hero-join").textContent = get("home.join");
   }
@@ -232,6 +252,9 @@
     localStorage.setItem("tzd-lang", lang);
     render();
   });
+  themeToggle.addEventListener("click", () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+  });
   window.addEventListener("resize", moveIndicator);
   window.addEventListener("popstate", () => activate(location.hash.slice(1), false));
 
@@ -282,10 +305,11 @@
     window.addEventListener("pointerleave", () => { active = false; });
 
     function blob(x, y, radius, a) {
+      const rgb = document.documentElement.dataset.theme === "dark" ? "140, 171, 255" : "29, 63, 201";
       const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      gradient.addColorStop(0, `rgba(29, 63, 201, ${a})`);
-      gradient.addColorStop(0.35, `rgba(29, 63, 201, ${a * 0.6})`);
-      gradient.addColorStop(1, "rgba(29, 63, 201, 0)");
+      gradient.addColorStop(0, `rgba(${rgb}, ${a})`);
+      gradient.addColorStop(0.35, `rgba(${rgb}, ${a * 0.6})`);
+      gradient.addColorStop(1, `rgba(${rgb}, 0)`);
       ctx.fillStyle = gradient;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -436,6 +460,7 @@
       .catch(() => {});
   }
 
+  applyTheme(localStorage.getItem(THEME_KEY) || "dark", false);
   render();
   activate(location.hash.slice(1), false);
   sendSiteHit();

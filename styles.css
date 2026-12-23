@@ -19,6 +19,20 @@
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+html[data-theme="dark"] {
+  --paper: #10131c;
+  --paper-raised: #181c28;
+  --paper-sunk: #0b0e15;
+  --ink: #8cabff;
+  --ink-hover: #adc4ff;
+  --ink-2: rgba(140, 171, 255, 0.78);
+  --ink-3: rgba(140, 171, 255, 0.58);
+  --line: rgba(140, 171, 255, 0.26);
+  --line-soft: rgba(140, 171, 255, 0.14);
+}
+
+html[data-theme="dark"] #cursor-glow { mix-blend-mode: screen; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
@@ -105,7 +119,7 @@ button { font: inherit; color: inherit; }
 }
 
 .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.lang-toggle {
+.lang-toggle, .theme-toggle {
   min-width: 40px;
   height: 36px;
   padding: 0 10px;
@@ -118,7 +132,7 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
   transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
 }
-.lang-toggle:hover { border-color: var(--ink); background: var(--paper-raised); }
+.lang-toggle:hover, .theme-toggle:hover { border-color: var(--ink); background: var(--paper-raised); }
 
 /* Buttons */
 .btn {

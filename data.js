@@ -25,7 +25,7 @@ const STAFF = [
 
 const I18N = {
   ru: {
-    nav: { home: "Главная", team: "Состав", rules: "Правила", plans: "Планы", support: "Написать админам", join: "Discord", lang: "EN" },
+    nav: { home: "Главная", team: "Состав", rules: "Правила", plans: "Планы", support: "Написать админам", join: "Discord", lang: "EN", themeDark: "Тёмная", themeLight: "Светлая" },
     support: {
       kicker: "Связь с администрацией",
       title: "Написать админам",
@@ -151,7 +151,7 @@ const I18N = {
     },
   },
   en: {
-    nav: { home: "Home", team: "Team", rules: "Rules", plans: "Plans", support: "Message staff", join: "Discord", lang: "RU" },
+    nav: { home: "Home", team: "Team", rules: "Rules", plans: "Plans", support: "Message staff", join: "Discord", lang: "RU", themeDark: "Dark", themeLight: "Light" },
     support: {
       kicker: "Contact the staff",
       title: "Message the staff",

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2efe6">
+  <meta name="theme-color" content="#10131c">
   <meta name="description" content="Theme Zero Digit — osu! community. Team, rules and a place to play.">
   <title>Theme Zero Digit — osu! community</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <canvas id="cursor-glow" aria-hidden="true"></canvas>
@@ -30,6 +30,7 @@
     </nav>
 
     <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Светлая тема"></button>
       <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language"></button>
       <a class="btn btn-small" id="header-join" href="https://discord.gg/pVczcAMk8" target="_blank" rel="noopener noreferrer"></a>
     </div>
@@ -92,8 +93,8 @@
             <!-- Раскрытая книга -->
             <g stroke-width="1.8" stroke-linejoin="round">
               <path d="M112 214 L310 192 L526 214 L526 426 L310 404 L112 426 Z" fill="url(#hatch-fine)"/>
-              <path d="M112 214 L310 192 L310 404 L112 426 Z" fill="#f2efe6"/>
-              <path d="M310 192 L526 214 L526 426 L310 404 Z" fill="#f2efe6"/>
+              <path d="M112 214 L310 192 L310 404 L112 426 Z" fill="var(--paper)"/>
+              <path d="M310 192 L526 214 L526 426 L310 404 Z" fill="var(--paper)"/>
               <!-- Штриховка поверх бумаги: объём страниц и мягкая тень у корешка -->
               <path d="M112 214 L310 192 L310 404 L112 426 Z" fill="url(#hatch-fine)" opacity="0.3"/>
               <path d="M310 192 L526 214 L526 426 L310 404 Z" fill="url(#hatch)" opacity="0.18"/>
@@ -259,10 +260,10 @@
     <a href="https://discord.gg/pVczcAMk8" target="_blank" rel="noopener noreferrer">pVczcAMk8</a>
   </footer>
 
-  <script src="data.js?v=6"></script>
+  <script src="data.js?v=7"></script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "57bc236053174fa6a197c471b6e3fd17"}'></script>
   <script src="https://osu-verify-callback.anton4ik837.workers.dev/voice-assistant.js?v=8"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
