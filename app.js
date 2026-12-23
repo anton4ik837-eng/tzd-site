@@ -11,8 +11,25 @@
   const panels = $$(".panel");
   const indicator = $(".tab-indicator");
   const PLANS_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/plans";
-  const ADMIN_URL = "https://osu-verify-callback.anton4ik837.workers.dev/admin";
   const SUPPORT_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/support";
+  const HIT_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/site/hit";
+  const STAFF_API = "https://osu-verify-callback.anton4ik837.workers.dev/api/site/staff";
+  let activeStaff = STAFF;
+
+  // Метрики посещений сайта: один хит на загрузку документа, без кук и без D1.
+  function sendSiteHit() {
+    try {
+      let vid = localStorage.getItem("tzd-vid");
+      if (!vid) {
+        vid = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        localStorage.setItem("tzd-vid", vid);
+      }
+      const payload = JSON.stringify({ vid, ref: document.referrer || "" });
+      const blob = new Blob([payload], { type: "text/plain" });
+      if (navigator.sendBeacon) navigator.sendBeacon(HIT_API, blob);
+      else fetch(HIT_API, { method: "POST", body: payload, keepalive: true });
+    } catch { /* метрики не должны ломать сайт */ }
+  }
 
   if (!SUPPORT_ENABLED) {
     const supportTab = document.querySelector('[data-tab="support"]');
@@ -61,7 +78,7 @@
     const host = $("#staff-grid");
     host.replaceChildren();
     const roleNames = get("team.roles");
-    STAFF.forEach((person, i) => {
+    activeStaff.forEach((person, i) => {
       const card = el("article", "staff-card reveal");
       card.style.animationDelay = `${i * 70}ms`;
       const top = el("div", "staff-top");
@@ -157,14 +174,6 @@
       const date = when ? new Date(when) : null;
       if (date && !Number.isNaN(date.getTime())) meta.append(el("span", "plan-date", dateFmt.format(date)));
       if (meta.childNodes.length) card.append(meta);
-      // Закрыть план может только администратор — кнопка ведёт в панель с Discord-логином.
-      if (!done && plan.id) {
-        const link = el("a", "plan-close", get("plans.close"));
-        link.href = `${ADMIN_URL}?plan=${encodeURIComponent(plan.id)}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        card.append(link);
-      }
       host.append(card);
     });
   }
@@ -414,6 +423,22 @@
   if (ticketId && ticketToken) showTicketView({ id: ticketId, token: ticketToken });
   }
 
+  // Состав команды подтягивается из Discord; статический STAFF остаётся запасным.
+  function loadSiteStaff() {
+    fetch(STAFF_API, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const staff = data && Array.isArray(data.staff) ? data.staff : null;
+        if (staff && staff.length) {
+          activeStaff = staff;
+          renderStaff();
+        }
+      })
+      .catch(() => {});
+  }
+
   render();
   activate(location.hash.slice(1), false);
+  sendSiteHit();
+  loadSiteStaff();
 })();

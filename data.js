@@ -4,22 +4,22 @@ const INVITE_URL = "https://discord.gg/pVczcAMk8";
 
 const STAFF = [
   {
-    name: "Лиза",
+    name: "Liaxccc",
     handle: "liaxccc",
     roles: ["owner"],
     avatar: "https://cdn.discordapp.com/avatars/546635778097283082/7fa299064c1c49bbc0066339a367f7d7.png?size=128",
   },
   {
-    name: "Ваня",
-    handle: "youkkaa_",
-    roles: ["owner"],
-    avatar: "https://cdn.discordapp.com/avatars/1535023927825404176/3ca405043e5d26d80ec787bb5d6eb94e.png?size=128",
-  },
-  {
     name: "inspektor_domikov",
     handle: "inspektor_domikov",
-    roles: ["admin", "moderator"],
+    roles: ["technical"],
     avatar: "https://cdn.discordapp.com/avatars/998175957103943730/a931f93bcf20be3d8325ab6cccca249e.png?size=128",
+  },
+  {
+    name: "BeeeM",
+    handle: "beeem137460",
+    roles: ["moderator"],
+    avatar: "https://cdn.discordapp.com/avatars/351038569344663555/c0456227c0ea6b1e7129bf4233b355d5.png?size=128",
   },
 ];
 
@@ -58,6 +58,7 @@ const I18N = {
       lead: "Люди, которые поддерживают сервер, модерируют чаты и проводят события.",
       roles: {
         owner: "Владелец",
+        technical: "Технический администратор",
         admin: "Администратор",
         moderator: "Модератор",
         event: "Организатор событий",
@@ -147,7 +148,6 @@ const I18N = {
       loading: "Загружаем планы…",
       empty: "Пока пусто: принятые предложения появятся здесь после рассмотрения.",
       done: "✅ Реализовано",
-      close: "Отметить реализованным →",
     },
   },
   en: {
@@ -184,6 +184,7 @@ const I18N = {
       lead: "The people who keep the server running, moderate chats and host events.",
       roles: {
         owner: "Owner",
+        technical: "Technical Admin",
         admin: "Administrator",
         moderator: "Moderator",
         event: "Event Manager",
@@ -273,7 +274,6 @@ const I18N = {
       loading: "Loading plans…",
       empty: "Nothing here yet: accepted suggestions will appear here after review.",
       done: "✅ Implemented",
-      close: "Mark as implemented →",
     },
   },
 };

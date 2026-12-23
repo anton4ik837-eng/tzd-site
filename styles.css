@@ -273,12 +273,6 @@ button { font: inherit; color: inherit; }
 .support-msg p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
 
 .plan-status { color: #57f287; font-weight: 700; }
-.plan-close {
-  display: inline-block; margin-top: 12px; padding: 7px 12px;
-  border: 1px solid var(--line); border-radius: 10px;
-  color: var(--text); font-size: 12px; text-decoration: none;
-}
-.plan-close:hover { border-color: var(--accent); color: var(--accent); }
 
 .section-head { padding: 64px 0 34px; max-width: 700px; }
 .section-title {
