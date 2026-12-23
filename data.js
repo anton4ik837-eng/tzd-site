@@ -27,7 +27,7 @@ const I18N = {
   ru: {
     nav: { home: "Главная", team: "Состав", rules: "Правила", plans: "Планы", support: "Написать админам", join: "Discord", lang: "EN" },
     support: {
-      kicker: "СВЯЗЬ С АДМИНИСТРАЦИЕЙ",
+      kicker: "Связь с администрацией",
       title: "Написать админам",
       lead: "Вопрос, жалоба или идея — напиши сюда. Админ или модератор возьмёт твоё сообщение в работу и ответит. Ссылка-тикет ниже — сохрани её, чтобы вернуться к ответу.",
       name: "Как к тебе обращаться",
@@ -36,11 +36,11 @@ const I18N = {
       hint: "Не публикуй в сообщении пароли и личные данные. Ответ придёт по этой же ссылке — просто сохрани её.",
       reply: "Дополнительное сообщение",
       new: "Новое сообщение",
-      sent: "Отправлено! Сохрани ссылку ниже — по ней ты увидишь ответ.",
+      sent: "Отправлено. Сохрани ссылку ниже — по ней ты увидишь ответ.",
       closed: "Тикет закрыт. Ответа больше не будет.",
     },
     home: {
-      kicker: "THEME ZERO DIGIT  ·  OSU! COMMUNITY",
+      kicker: "Сообщество osu! · Theme Zero Digit",
       title: "Меньше шума.\nБольше игры.",
       lead: "Theme Zero Digit — сообщество вокруг osu!: играем, обсуждаем карты, проводим турниры и помогаем друг другу расти. Никакого мусора — только то, что действительно важно.",
       join: "Присоединиться",
@@ -53,7 +53,7 @@ const I18N = {
       footer: "Вступая в сервер, вы соглашаетесь с правилами сообщества.",
     },
     team: {
-      kicker: "ADMINISTRATION",
+      kicker: "Состав",
       title: "Состав по ролям",
       lead: "Люди, которые поддерживают сервер, модерируют чаты и проводят события.",
       roles: {
@@ -71,14 +71,14 @@ const I18N = {
           items: ["Owner", "Admin", "Moderator", "Event Manager", "Mapper", "Supporter", "Veteran", "Active", "Content Creator", "Server Booster"],
         },
         { title: "Система / боты", items: ["AURA", "RoleLogic"] },
-        { title: "Игровые роли osu!", items: ["1-digit … 7-digit", "🟥 / 🟦", "VERIFIED"] },
+        { title: "Игровые роли osu!", items: ["1-digit … 7-digit", "Красный / синий ранг", "VERIFIED"] },
         { title: "Плейстили", items: ["Multi", "Aim", "Speed", "Jump", "Stream", "Stamina", "Precision", "Slider", "Tech", "Alt", "Reading", "Hidden", "Accuracy player"] },
       ],
     },
     rules: {
-      kicker: "SERVER RULES",
+      kicker: "Правила",
       title: "Правила сервера",
-      lead: "Добро пожаловать в наше сообщество. Здесь мы общаемся, играем и проводим турниры. Будьте вежливы и уважайте друг друга — так сервер остаётся местом, куда хочется возвращаться.",
+      lead: "Здесь мы общаемся, играем и проводим турниры. Будьте вежливы и уважайте друг друга — так сервер остаётся местом, куда хочется возвращаться.",
       agree: "Вступая в Discord, вы соглашаетесь с правилами сообщества.",
       sections: [
         {
@@ -141,19 +141,19 @@ const I18N = {
       ],
     },
     plans: {
-      kicker: "ЧТО ДАЛЬШЕ",
+      kicker: "Что дальше",
       title: "Планы",
       lead: "Предложения участников, которые администрация приняла и взяла в работу. Появилась идея? Предложи свою боту AURA на сервере — лучшие попадут сюда.",
       by: "Идея от",
       loading: "Загружаем планы…",
       empty: "Пока пусто: принятые предложения появятся здесь после рассмотрения.",
-      done: "✅ Реализовано",
+      done: "Реализовано",
     },
   },
   en: {
     nav: { home: "Home", team: "Team", rules: "Rules", plans: "Plans", support: "Message staff", join: "Discord", lang: "RU" },
     support: {
-      kicker: "CONTACT THE STAFF",
+      kicker: "Contact the staff",
       title: "Message the staff",
       lead: "A question, report or idea — write it here. An admin or moderator will pick it up and reply. Save the ticket link below to come back to the answer.",
       name: "Your name",
@@ -162,11 +162,11 @@ const I18N = {
       hint: "Don't include passwords or personal data. The reply will appear at this same link — just save it.",
       reply: "Follow-up message",
       new: "New message",
-      sent: "Sent! Save the link below to see the reply.",
+      sent: "Sent. Save the link below to see the reply.",
       closed: "This ticket is closed. No more replies.",
     },
     home: {
-      kicker: "THEME ZERO DIGIT  ·  OSU! COMMUNITY",
+      kicker: "osu! community · Theme Zero Digit",
       title: "Less noise.\nMore play.",
       lead: "Theme Zero Digit is an osu! community: we play, discuss maps, run tournaments and help each other improve. No clutter — only what actually matters.",
       join: "Join the server",
@@ -179,7 +179,7 @@ const I18N = {
       footer: "By joining the server you agree to the community rules.",
     },
     team: {
-      kicker: "ADMINISTRATION",
+      kicker: "Состав",
       title: "Team by role",
       lead: "The people who keep the server running, moderate chats and host events.",
       roles: {
@@ -197,14 +197,14 @@ const I18N = {
           items: ["Owner", "Admin", "Moderator", "Event Manager", "Mapper", "Supporter", "Veteran", "Active", "Content Creator", "Server Booster"],
         },
         { title: "System / bots", items: ["AURA", "RoleLogic"] },
-        { title: "osu! game roles", items: ["1-digit … 7-digit", "🟥 / 🟦", "VERIFIED"] },
+        { title: "osu! game roles", items: ["1-digit … 7-digit", "Красный / синий ранг", "VERIFIED"] },
         { title: "Playstyles", items: ["Multi", "Aim", "Speed", "Jump", "Stream", "Stamina", "Precision", "Slider", "Tech", "Alt", "Reading", "Hidden", "Accuracy player"] },
       ],
     },
     rules: {
-      kicker: "SERVER RULES",
+      kicker: "Правила",
       title: "Server rules",
-      lead: "Welcome to our community. Here we talk, play and host tournaments. Be kind and respect each other — that is what keeps this server worth coming back to.",
+      lead: "Here we talk, play and host tournaments. Be kind and respect each other — that is what keeps this server worth coming back to.",
       agree: "By joining Discord, you agree to the community rules.",
       sections: [
         {
@@ -267,13 +267,13 @@ const I18N = {
       ],
     },
     plans: {
-      kicker: "WHAT'S NEXT",
+      kicker: "What's next",
       title: "Plans",
       lead: "Member suggestions the staff accepted and took into work. Got an idea? Suggest it to the AURA bot on the server — the best ones land here.",
       by: "Idea by",
       loading: "Loading plans…",
       empty: "Nothing here yet: accepted suggestions will appear here after review.",
-      done: "✅ Implemented",
+      done: "Implemented",
     },
   },
 };

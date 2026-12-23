@@ -68,7 +68,7 @@
     host.replaceChildren();
     get("home.notes").forEach((note, i) => {
       const card = el("article", "note reveal");
-      card.append(el("h3", "note-title", note.title), el("p", "note-text", note.text));
+      card.append(el("span", "note-num", String(i + 1).padStart(2, "0")), el("h3", "note-title", note.title), el("p", "note-text", note.text));
       card.style.animationDelay = `${i * 70}ms`;
       host.append(card);
     });
@@ -91,9 +91,9 @@
           const fallback = el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase());
           img.replaceWith(fallback);
         });
-        top.append(img);
+        const frame = el("span", "avatar-frame"); frame.append(img); top.append(frame);
       } else {
-        top.append(el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase()));
+        const frame = el("span", "avatar-frame"); frame.append(el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase())); top.append(frame);
       }
       const info = el("div");
       info.append(el("div", "staff-name", person.name), el("div", "staff-handle", `@${person.handle}`));
@@ -236,7 +236,7 @@
   window.addEventListener("resize", moveIndicator);
   window.addEventListener("popstate", () => activate(location.hash.slice(1), false));
 
-  /* Soft purple cursor glow */
+  /* Чернильный след за курсором */
   (() => {
     const canvas = $("#cursor-glow");
     if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) {
@@ -284,9 +284,9 @@
 
     function blob(x, y, radius, a) {
       const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      gradient.addColorStop(0, `rgba(167, 139, 250, ${a})`);
-      gradient.addColorStop(0.35, `rgba(109, 40, 217, ${a * 0.6})`);
-      gradient.addColorStop(1, "rgba(109, 40, 217, 0)");
+      gradient.addColorStop(0, `rgba(29, 63, 201, ${a})`);
+      gradient.addColorStop(0.35, `rgba(29, 63, 201, ${a * 0.6})`);
+      gradient.addColorStop(1, "rgba(29, 63, 201, 0)");
       ctx.fillStyle = gradient;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -299,12 +299,12 @@
       follower.x += (pointer.x - follower.x) * 0.14;
       follower.y += (pointer.y - follower.y) * 0.14;
       if (alpha > 0.01) {
-        blob(follower.x, follower.y, 58, 0.11 * alpha);
+        blob(follower.x, follower.y, 58, 0.09 * alpha);
         for (let i = trail.length - 1; i >= 0; i--) {
           const p = trail[i];
           p.life -= 0.022;
           if (p.life <= 0) { trail.splice(i, 1); continue; }
-          blob(p.x, p.y, p.r * p.life + 6, 0.075 * p.life * alpha);
+          blob(p.x, p.y, p.r * p.life + 6, 0.06 * p.life * alpha);
         }
       }
       requestAnimationFrame(frame);
