@@ -271,7 +271,7 @@ button { font: inherit; color: inherit; }
   flex-shrink: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 50%;
   background: var(--paper-raised);
 }
 .avatar {
@@ -287,7 +287,7 @@ button { font: inherit; color: inherit; }
   height: 56px;
   flex-shrink: 0;
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 50%;
   background: var(--paper-sunk);
   color: var(--ink);
   font-family: var(--serif);
