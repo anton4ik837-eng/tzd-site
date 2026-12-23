@@ -84,13 +84,12 @@
       const top = el("div", "staff-top");
       if (person.avatar) {
         const img = el("img", "avatar");
-        img.src = person.avatar;
         img.alt = person.name;
-        img.loading = "lazy";
         img.addEventListener("error", () => {
           const fallback = el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase());
           img.replaceWith(fallback);
         });
+        img.src = person.avatar;
         const frame = el("span", "avatar-frame"); frame.append(img); top.append(frame);
       } else {
         const frame = el("span", "avatar-frame"); frame.append(el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase())); top.append(frame);
