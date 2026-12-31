@@ -202,14 +202,24 @@
     renderRules();
     renderPlans();
     loadPlans();
-    requestAnimationFrame(moveIndicator);
+    requestAnimationFrame(() => moveIndicator(false));
   }
 
-  function moveIndicator() {
+  let prevIndicatorX = 0;
+  function moveIndicator(glitch = false) {
     const active = tabs.find((tab) => tab.classList.contains("is-active"));
     if (!active) return;
+    const toX = active.offsetLeft;
+    indicator.style.setProperty("--from-x", `${prevIndicatorX}px`);
+    indicator.style.setProperty("--to-x", `${toX}px`);
     indicator.style.width = `${active.offsetWidth}px`;
-    indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+    indicator.style.transform = `translateX(${toX}px)`;
+    prevIndicatorX = toX;
+    if (glitch) {
+      indicator.classList.remove("glitch");
+      void indicator.offsetWidth;
+      indicator.classList.add("glitch");
+    }
   }
 
   function activate(name, push = true) {
@@ -221,7 +231,7 @@
       tab.setAttribute("aria-selected", String(on));
     });
     panels.forEach((panel) => panel.classList.toggle("is-active", panel.id === `panel-${name}`));
-    moveIndicator();
+    moveIndicator(push);
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (push && location.hash !== `#${name}`) history.pushState(null, "", `#${name}`);
   }
@@ -233,84 +243,8 @@
     localStorage.setItem("tzd-lang", lang);
     render();
   });
-  window.addEventListener("resize", moveIndicator);
+  window.addEventListener("resize", () => moveIndicator(false));
   window.addEventListener("popstate", () => activate(location.hash.slice(1), false));
-
-  /* Soft pink cursor glow */
-  (() => {
-    const canvas = $("#cursor-glow");
-    if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) {
-      if (canvas) canvas.remove();
-      return;
-    }
-    const ctx = canvas.getContext("2d");
-    let dpr = 1;
-    let w = 0;
-    let h = 0;
-    let active = false;
-    let alpha = 0;
-    const pointer = { x: -200, y: -200 };
-    const follower = { x: -200, y: -200 };
-    const trail = [];
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    window.addEventListener("resize", resize);
-    resize();
-
-    window.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      if (!active) {
-        follower.x = pointer.x;
-        follower.y = pointer.y;
-      }
-      active = true;
-      if (trail.length === 0 || Math.hypot(pointer.x - trail[trail.length - 1].x, pointer.y - trail[trail.length - 1].y) > 14) {
-        trail.push({ x: pointer.x, y: pointer.y, life: 1, r: 12 + Math.random() * 10 });
-        if (trail.length > 22) trail.shift();
-      }
-    }, { passive: true });
-
-    window.addEventListener("pointerleave", () => { active = false; });
-
-    function blob(x, y, radius, a) {
-      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      gradient.addColorStop(0, `rgba(255, 92, 164, ${a})`);
-      gradient.addColorStop(0.35, `rgba(255, 0, 110, ${a * 0.6})`);
-      gradient.addColorStop(1, "rgba(255, 0, 110, 0)");
-      ctx.fillStyle = gradient;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      alpha += ((active ? 1 : 0) - alpha) * 0.05;
-      follower.x += (pointer.x - follower.x) * 0.14;
-      follower.y += (pointer.y - follower.y) * 0.14;
-      if (alpha > 0.01) {
-        blob(follower.x, follower.y, 58, 0.11 * alpha);
-        for (let i = trail.length - 1; i >= 0; i--) {
-          const p = trail[i];
-          p.life -= 0.022;
-          if (p.life <= 0) { trail.splice(i, 1); continue; }
-          blob(p.x, p.y, p.r * p.life + 6, 0.075 * p.life * alpha);
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  })();
 
   if (SUPPORT_ENABLED) {
   // ---- Связь с админами: тикет с секретной ссылкой ----
