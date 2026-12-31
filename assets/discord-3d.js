@@ -69,19 +69,19 @@ export function createTzdDiscord3D(container) {
     undefined,
     (err) => console.error("TZD 3D model load failed", err)
   );
-  // Lean toward the cursor horizontally (screen X) up to 20 deg via Z roll.
-  // No yaw around Y and no vertical pitch around X.
+  // Yaw around Y up to 20 deg toward the cursor's horizontal position.
+  // No pitch around X and no roll around Z.
   const MAX_TILT = THREE.MathUtils.degToRad(20);
-  let targetTiltZ = 0;
+  let targetTiltY = 0;
   const el = renderer.domElement;
   el.style.cursor = "pointer";
 
   container.addEventListener("pointermove", (e) => {
     const r = container.getBoundingClientRect();
     const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-    targetTiltZ = nx * MAX_TILT; // inverted direction
+    targetTiltY = nx * MAX_TILT;
   });
-  container.addEventListener("pointerleave", () => { hover = false; targetTiltZ = 0; });
+  container.addEventListener("pointerleave", () => { hover = false; targetTiltY = 0; });
   container.addEventListener("click", () => {
     window.open(INVITE, "_blank", "noopener,noreferrer");
   });
@@ -102,9 +102,9 @@ export function createTzdDiscord3D(container) {
   function tick() {
     requestAnimationFrame(tick);
     group.rotation.x = 0;
-    group.rotation.y = 0;
-    const tilt = reduceMotion ? 0 : targetTiltZ;
-    group.rotation.z += (tilt - group.rotation.z) * 0.12;
+    group.rotation.z = 0;
+    const tilt = reduceMotion ? 0 : targetTiltY;
+    group.rotation.y += (tilt - group.rotation.y) * 0.12;
     const target = hover ? 1.04 : 1.0;
     group.scale.lerp(new THREE.Vector3(target, target, target), 0.1);
     renderer.render(scene, camera);
