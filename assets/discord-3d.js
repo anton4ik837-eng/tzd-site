@@ -21,10 +21,13 @@ export function createTzdDiscord3D(container) {
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 2000);
   camera.position.set(0, 0, 225);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-  const key = new THREE.DirectionalLight(0xffffff, 1.8);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4);
   key.position.set(90, 120, 150);
   scene.add(key);
+  const fill = new THREE.DirectionalLight(OFFWHITE, 1.1);
+  fill.position.set(-40, 40, 180);
+  scene.add(fill);
   const rim = new THREE.DirectionalLight(OFFWHITE, 0.85);
   rim.position.set(-120, 30, -90);
   scene.add(rim);
@@ -36,7 +39,7 @@ export function createTzdDiscord3D(container) {
   scene.add(group);
 
   const baseMat = new THREE.MeshStandardMaterial({
-    color: OBSIDIAN, roughness: 0.32, metalness: 0.55,
+    color: 0x26222d, roughness: 0.3, metalness: 0.45,
   });
   const glitchMat = new THREE.MeshStandardMaterial({
     color: PINK, emissive: 0x5c0028, roughness: 0.26, metalness: 0.25,
