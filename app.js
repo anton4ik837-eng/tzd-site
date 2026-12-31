@@ -232,6 +232,12 @@
     });
     panels.forEach((panel) => panel.classList.toggle("is-active", panel.id === `panel-${name}`));
     moveIndicator(push);
+    const veil = $("#glitch-veil");
+    if (veil && push && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      veil.classList.remove("fire");
+      void veil.offsetWidth;
+      veil.classList.add("fire");
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (push && location.hash !== `#${name}`) history.pushState(null, "", `#${name}`);
   }
