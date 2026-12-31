@@ -18,7 +18,7 @@ export function createTzdDiscord3D(container) {
   renderer.domElement.setAttribute("aria-label", "3D значок Discord TZD — присоединиться к серверу");
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 2000);
   camera.position.set(0, 0, 225);
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.6));
