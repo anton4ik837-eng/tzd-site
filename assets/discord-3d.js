@@ -69,19 +69,28 @@ export function createTzdDiscord3D(container) {
     undefined,
     (err) => console.error("TZD 3D model load failed", err)
   );
-  // Yaw around Y up to 20 deg toward the cursor's horizontal position.
-  // No pitch around X and no roll around Z.
+  // All three axes react to cursor position inside the hitbox, each within +/-20 deg.
   const MAX_TILT = THREE.MathUtils.degToRad(20);
-  let targetTiltY = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let targetZ = 0;
   const el = renderer.domElement;
   el.style.cursor = "pointer";
 
   container.addEventListener("pointermove", (e) => {
     const r = container.getBoundingClientRect();
     const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-    targetTiltY = nx * MAX_TILT;
+    const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    targetY = nx * MAX_TILT;
+    targetX = ny * MAX_TILT;
+    targetZ = -nx * MAX_TILT;
   });
-  container.addEventListener("pointerleave", () => { hover = false; targetTiltY = 0; });
+  container.addEventListener("pointerleave", () => {
+    hover = false;
+    targetX = 0;
+    targetY = 0;
+    targetZ = 0;
+  });
   container.addEventListener("click", () => {
     window.open(INVITE, "_blank", "noopener,noreferrer");
   });
@@ -101,10 +110,10 @@ export function createTzdDiscord3D(container) {
 
   function tick() {
     requestAnimationFrame(tick);
-    group.rotation.x = 0;
-    group.rotation.z = 0;
-    const tilt = reduceMotion ? 0 : targetTiltY;
-    group.rotation.y += (tilt - group.rotation.y) * 0.12;
+    const k = reduceMotion ? 0 : 0.12;
+    group.rotation.x += ((reduceMotion ? 0 : targetX) - group.rotation.x) * k;
+    group.rotation.y += ((reduceMotion ? 0 : targetY) - group.rotation.y) * k;
+    group.rotation.z += ((reduceMotion ? 0 : targetZ) - group.rotation.z) * k;
     const target = hover ? 1.04 : 1.0;
     group.scale.lerp(new THREE.Vector3(target, target, target), 0.1);
     renderer.render(scene, camera);
