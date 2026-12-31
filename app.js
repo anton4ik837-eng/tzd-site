@@ -60,7 +60,7 @@
     tabs.forEach((tab) => { tab.textContent = get(`nav.${tab.dataset.tab}`); });
     langToggle.textContent = get("nav.lang");
     $("#header-join").textContent = get("nav.join");
-    $("#hero-join").textContent = get("home.join");
+    if ($("#hero-join")) $("#hero-join").textContent = get("home.join");
   }
 
   function renderNotes() {
