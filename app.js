@@ -7,8 +7,6 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
   const langToggle = $("#lang-toggle");
-  const themeToggle = $("#theme-toggle");
-  const THEME_KEY = "tzd-theme";
   const tabs = $$(".tab");
   const panels = $$(".panel");
   const indicator = $(".tab-indicator");
@@ -51,23 +49,6 @@
     return node;
   }
 
-  function updateThemeLabel() {
-    if (!themeToggle) return;
-    const dark = document.documentElement.dataset.theme === "dark";
-    const label = get(dark ? "nav.themeLight" : "nav.themeDark");
-    themeToggle.textContent = label;
-    themeToggle.setAttribute("aria-label", label);
-  }
-
-  function applyTheme(theme, persist) {
-    const next = theme === "light" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next === "dark" ? "#10131c" : "#f2efe6");
-    if (persist) localStorage.setItem(THEME_KEY, next);
-    updateThemeLabel();
-  }
-
   function renderStaticText() {
     $$("[data-i18n]").forEach((node) => {
       const value = get(node.dataset.i18n);
@@ -78,7 +59,6 @@
     });
     tabs.forEach((tab) => { tab.textContent = get(`nav.${tab.dataset.tab}`); });
     langToggle.textContent = get("nav.lang");
-    updateThemeLabel();
     $("#header-join").textContent = get("nav.join");
     $("#hero-join").textContent = get("home.join");
   }
@@ -88,7 +68,7 @@
     host.replaceChildren();
     get("home.notes").forEach((note, i) => {
       const card = el("article", "note reveal");
-      card.append(el("span", "note-num", String(i + 1).padStart(2, "0")), el("h3", "note-title", note.title), el("p", "note-text", note.text));
+      card.append(el("h3", "note-title", note.title), el("p", "note-text", note.text));
       card.style.animationDelay = `${i * 70}ms`;
       host.append(card);
     });
@@ -104,15 +84,16 @@
       const top = el("div", "staff-top");
       if (person.avatar) {
         const img = el("img", "avatar");
+        img.src = person.avatar;
         img.alt = person.name;
+        img.loading = "lazy";
         img.addEventListener("error", () => {
           const fallback = el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase());
           img.replaceWith(fallback);
         });
-        img.src = person.avatar;
-        const frame = el("span", "avatar-frame"); frame.append(img); top.append(frame);
+        top.append(img);
       } else {
-        const frame = el("span", "avatar-frame"); frame.append(el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase())); top.append(frame);
+        top.append(el("div", "avatar-fallback", person.name.slice(0, 1).toUpperCase()));
       }
       const info = el("div");
       info.append(el("div", "staff-name", person.name), el("div", "staff-handle", `@${person.handle}`));
@@ -252,13 +233,10 @@
     localStorage.setItem("tzd-lang", lang);
     render();
   });
-  themeToggle.addEventListener("click", () => {
-    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
-  });
   window.addEventListener("resize", moveIndicator);
   window.addEventListener("popstate", () => activate(location.hash.slice(1), false));
 
-  /* Чернильный след за курсором */
+  /* Soft pink cursor glow */
   (() => {
     const canvas = $("#cursor-glow");
     if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(pointer: coarse)").matches) {
@@ -305,11 +283,10 @@
     window.addEventListener("pointerleave", () => { active = false; });
 
     function blob(x, y, radius, a) {
-      const rgb = document.documentElement.dataset.theme === "dark" ? "140, 171, 255" : "29, 63, 201";
       const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      gradient.addColorStop(0, `rgba(${rgb}, ${a})`);
-      gradient.addColorStop(0.35, `rgba(${rgb}, ${a * 0.6})`);
-      gradient.addColorStop(1, `rgba(${rgb}, 0)`);
+      gradient.addColorStop(0, `rgba(255, 92, 164, ${a})`);
+      gradient.addColorStop(0.35, `rgba(255, 0, 110, ${a * 0.6})`);
+      gradient.addColorStop(1, "rgba(255, 0, 110, 0)");
       ctx.fillStyle = gradient;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -322,12 +299,12 @@
       follower.x += (pointer.x - follower.x) * 0.14;
       follower.y += (pointer.y - follower.y) * 0.14;
       if (alpha > 0.01) {
-        blob(follower.x, follower.y, 58, 0.09 * alpha);
+        blob(follower.x, follower.y, 58, 0.11 * alpha);
         for (let i = trail.length - 1; i >= 0; i--) {
           const p = trail[i];
           p.life -= 0.022;
           if (p.life <= 0) { trail.splice(i, 1); continue; }
-          blob(p.x, p.y, p.r * p.life + 6, 0.06 * p.life * alpha);
+          blob(p.x, p.y, p.r * p.life + 6, 0.075 * p.life * alpha);
         }
       }
       requestAnimationFrame(frame);
@@ -460,7 +437,6 @@
       .catch(() => {});
   }
 
-  applyTheme(localStorage.getItem(THEME_KEY) || "dark", false);
   render();
   activate(location.hash.slice(1), false);
   sendSiteHit();
