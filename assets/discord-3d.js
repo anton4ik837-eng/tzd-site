@@ -45,7 +45,7 @@ export function createTzdDiscord3D(container) {
   // Load the SolidCraft-authored CAD model (exported as OBJ with TZD colors)
   const loader = new OBJLoader();
   loader.load(
-    "./tzd_discord.obj",
+    new URL("./tzd_discord.obj", import.meta.url).href,
     (obj) => {
       obj.traverse((child) => {
         if (!child.isMesh) return;
