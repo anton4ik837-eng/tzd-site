@@ -1,6 +1,8 @@
 # SolidCraft material library
-newmtl TZD_Discord_Base
-Kd 0.078 0.071 0.094
+newmtl TZD_Tile
+Kd 0.925 0.910 0.882
+newmtl TZD_Clyde
+Kd 0.039 0.039 0.051
 newmtl TZD_Glitch_1
 Kd 1.000 0.000 0.431
 newmtl TZD_Glitch_2

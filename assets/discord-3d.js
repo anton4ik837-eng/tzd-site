@@ -3,7 +3,7 @@ import { OBJLoader } from "./OBJLoader.js";
 
 const INVITE = "https://discord.gg/pVczcAMk8";
 const PINK = 0xff006e;
-const OBSIDIAN = 0x141218;
+const OBSIDIAN = 0x0a0a0d;
 const OFFWHITE = 0xece8e1;
 
 export function createTzdDiscord3D(container) {
@@ -19,75 +19,56 @@ export function createTzdDiscord3D(container) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 2000);
-  camera.position.set(0, 0, 225);
+  camera.position.set(0, 0, 195);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-  const key = new THREE.DirectionalLight(0xffffff, 2.4);
-  key.position.set(90, 120, 150);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+  const key = new THREE.DirectionalLight(0xffffff, 2.0);
+  key.position.set(80, 110, 150);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(OFFWHITE, 1.1);
-  fill.position.set(-40, 40, 180);
+  const fill = new THREE.DirectionalLight(OFFWHITE, 0.75);
+  fill.position.set(-60, 30, 170);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(OFFWHITE, 0.85);
-  rim.position.set(-120, 30, -90);
-  scene.add(rim);
-  const glow = new THREE.PointLight(PINK, 14000, 420);
-  glow.position.set(-70, -60, 70);
-  scene.add(glow);
+  const pinkLight = new THREE.PointLight(PINK, 6000, 320);
+  pinkLight.position.set(-70, -60, 80);
+  scene.add(pinkLight);
 
   const group = new THREE.Group();
   scene.add(group);
 
-  const baseMat = new THREE.MeshStandardMaterial({
-    color: 0x26222d, roughness: 0.3, metalness: 0.45,
+  const tileMat = new THREE.MeshStandardMaterial({
+    color: OFFWHITE, roughness: 0.42, metalness: 0.05,
+  });
+  const clydeMat = new THREE.MeshStandardMaterial({
+    color: OBSIDIAN, roughness: 0.35, metalness: 0.18,
   });
   const glitchMat = new THREE.MeshStandardMaterial({
-    color: PINK, emissive: 0x5c0028, roughness: 0.26, metalness: 0.25,
+    color: PINK, emissive: 0x4a0022, roughness: 0.3, metalness: 0.1,
   });
 
-  // Load the SolidCraft-authored CAD model (exported as OBJ with TZD colors)
+  // Load the SolidCraft-authored monolithic rounded-square Discord tile
   const loader = new OBJLoader();
   loader.load(
     new URL("./tzd_discord.obj", import.meta.url).href,
     (obj) => {
       obj.traverse((child) => {
         if (!child.isMesh) return;
-        child.material = child.name.startsWith("TZD_Glitch") ? glitchMat : baseMat;
+        child.material = child.name.startsWith("TZD_Glitch")
+          ? glitchMat
+          : child.name.startsWith("TZD_Clyde") ? clydeMat : tileMat;
         const edges = new THREE.LineSegments(
           new THREE.EdgesGeometry(child.geometry, 28),
-          new THREE.LineBasicMaterial({ color: OFFWHITE, transparent: true, opacity: 0.2 })
+          new THREE.LineBasicMaterial({ color: child.name.startsWith("TZD_Tile") ? PINK : OFFWHITE,
+                                       transparent: true, opacity: 0.18 })
         );
         child.add(edges);
       });
-      obj.position.set(0, 0, -6.2);
+      obj.position.set(0, 0, -7.7);
       group.add(obj);
     },
     undefined,
     (err) => console.error("TZD 3D model load failed", err)
   );
-
-  // Brand ring + segmented rail behind the badge
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(64, 0.7, 8, 96),
-    new THREE.MeshBasicMaterial({ color: PINK, transparent: true, opacity: 0.85 })
-  );
-  ring.position.z = -10;
-  group.add(ring);
-  const rail = new THREE.Mesh(
-    new THREE.BoxGeometry(2.6, 112, 2.6),
-    new THREE.MeshBasicMaterial({ color: PINK })
-  );
-  rail.position.set(-76, 0, -8);
-  group.add(rail);
-  for (let i = -1; i <= 1; i++) {
-    const cut = new THREE.Mesh(
-      new THREE.BoxGeometry(2.8, 6, 2.8),
-      new THREE.MeshBasicMaterial({ color: 0x0a0a0d })
-    );
-    cut.position.set(-76, i * 36, -7.5);
-    group.add(cut);
-  }
-  group.rotation.y = -0.32;
+  group.rotation.y = -0.28;
 
   // Drag to rotate; click (without drag) opens the Discord invite
   let dragging = false;
@@ -142,7 +123,6 @@ export function createTzdDiscord3D(container) {
       if (reduceMotion) {
         group.rotation.y += (-0.28 - group.rotation.y) * 0.05;
       } else {
-        // Gentle oscillation around the front view: never turn the flat badge edge-on.
         const sway = -0.28 + 0.3 * Math.sin(performance.now() * 0.00075);
         group.rotation.y += (sway - group.rotation.y) * 0.02;
         group.rotation.x += (0 - group.rotation.x) * 0.02;
