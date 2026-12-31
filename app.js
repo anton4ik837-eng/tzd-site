@@ -437,6 +437,18 @@
       .catch(() => {});
   }
 
+  // Clickable Discord hotspots over the promo video's CTA pill and QR (19-24 s)
+  (() => {
+    const wrap = $(".hero-video-wrap");
+    const video = $(".hero-video");
+    if (!wrap || !video) return;
+    const sync = () => wrap.classList.toggle("cta-active", video.currentTime >= 19);
+    video.addEventListener("timeupdate", sync);
+    video.addEventListener("seeked", sync);
+    video.addEventListener("play", sync);
+    sync();
+  })();
+
   render();
   activate(location.hash.slice(1), false);
   sendSiteHit();

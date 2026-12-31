@@ -240,6 +240,17 @@ button { font: inherit; color: inherit; }
   z-index: 1;
 }
 .hero-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.video-hotspot {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.video-hotspot-pill { left: 7.8125%; top: 48.1481%; width: 31.7708%; height: 11.1111%; }
+.video-hotspot-qr { left: 70.8333%; top: 31.4815%; width: 15.625%; height: 27.7778%; }
+.hero-video-wrap.cta-active .video-hotspot { pointer-events: auto; cursor: pointer; }
+.hero-video-wrap.cta-active .video-hotspot:hover { box-shadow: 0 0 0 3px var(--accent-light); }
 
 .notes {
   display: grid;
