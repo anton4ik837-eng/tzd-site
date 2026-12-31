@@ -52,9 +52,10 @@ export function createTzdDiscord3D(container) {
     (obj) => {
       obj.traverse((child) => {
         if (!child.isMesh) return;
-        child.material = child.name.startsWith("TZD_Glitch")
-          ? glitchMat
-          : child.name.startsWith("TZD_Clyde") ? clydeMat : tileMat;
+        const n = child.name;
+        const isDark = n.startsWith("TZD_Clyde") || /TZD_Barcode[246]/.test(n);
+        const isPink = n.startsWith("TZD_Pink") || n.startsWith("TZD_Diag") || /TZD_Barcode[1357]/.test(n);
+        child.material = isPink ? glitchMat : isDark ? clydeMat : tileMat;
         const edges = new THREE.LineSegments(
           new THREE.EdgesGeometry(child.geometry, 28),
           new THREE.LineBasicMaterial({ color: child.name.startsWith("TZD_Tile") ? PINK : OFFWHITE,

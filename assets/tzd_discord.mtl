@@ -1,9 +1,49 @@
 # SolidCraft material library
+newmtl no-colour
+Kd 0.690 0.729 0.776
 newmtl TZD_Tile
 Kd 0.925 0.910 0.882
-newmtl TZD_Clyde
+newmtl TZD_Clyde_Slice1
 Kd 0.039 0.039 0.051
-newmtl TZD_Glitch_1
+newmtl TZD_Clyde_Slice2
+Kd 0.039 0.039 0.051
+newmtl TZD_Clyde_Slice3
+Kd 0.039 0.039 0.051
+newmtl TZD_Clyde_Slice4
+Kd 0.039 0.039 0.051
+newmtl TZD_Clyde_Slice5
+Kd 0.039 0.039 0.051
+newmtl TZD_Clyde_Slice6
+Kd 0.039 0.039 0.051
+newmtl TZD_Clyde_Slice7
+Kd 0.039 0.039 0.051
+newmtl TZD_Eye_L
+Kd 0.925 0.910 0.882
+newmtl TZD_Eye_R
+Kd 0.925 0.910 0.882
+newmtl TZD_Pink_Slash1
 Kd 1.000 0.000 0.431
-newmtl TZD_Glitch_2
+newmtl TZD_Pink_Slash2
+Kd 1.000 0.000 0.431
+newmtl TZD_Pink_Slash3
+Kd 1.000 0.000 0.431
+newmtl TZD_Pink_Slash4
+Kd 1.000 0.000 0.431
+newmtl TZD_Pink_Slash5
+Kd 1.000 0.000 0.431
+newmtl TZD_Diag_Slash
+Kd 1.000 0.000 0.431
+newmtl TZD_Barcode1
+Kd 1.000 0.000 0.431
+newmtl TZD_Barcode2
+Kd 0.039 0.039 0.051
+newmtl TZD_Barcode3
+Kd 1.000 0.000 0.431
+newmtl TZD_Barcode4
+Kd 0.039 0.039 0.051
+newmtl TZD_Barcode5
+Kd 1.000 0.000 0.431
+newmtl TZD_Barcode6
+Kd 0.039 0.039 0.051
+newmtl TZD_Barcode7
 Kd 1.000 0.000 0.431
