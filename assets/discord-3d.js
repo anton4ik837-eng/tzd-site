@@ -135,7 +135,16 @@ export function createTzdDiscord3D(container) {
 
   function tick() {
     requestAnimationFrame(tick);
-    if (!dragging && !reduceMotion) group.rotation.y += 0.006;
+    if (!dragging) {
+      if (reduceMotion) {
+        group.rotation.y += (-0.28 - group.rotation.y) * 0.05;
+      } else {
+        // Gentle oscillation around the front view: never turn the flat badge edge-on.
+        const sway = -0.28 + 0.3 * Math.sin(performance.now() * 0.00075);
+        group.rotation.y += (sway - group.rotation.y) * 0.02;
+        group.rotation.x += (0 - group.rotation.x) * 0.02;
+      }
+    }
     const target = hover ? 1.06 : 1.0;
     group.scale.lerp(new THREE.Vector3(target, target, target), 0.08);
     renderer.render(scene, camera);
