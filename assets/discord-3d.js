@@ -69,40 +69,20 @@ export function createTzdDiscord3D(container) {
     undefined,
     (err) => console.error("TZD 3D model load failed", err)
   );
-  group.rotation.y = -0.28;
-
-  // Drag to rotate; click (without drag) opens the Discord invite
-  let dragging = false;
-  let moved = 0;
-  let lastX = 0;
-  let lastY = 0;
+  // Hover tilt around X only (up to 20 deg toward the cursor); no Y rotation.
+  const MAX_TILT = THREE.MathUtils.degToRad(20);
+  let targetTiltX = 0;
   const el = renderer.domElement;
   el.style.cursor = "pointer";
-  el.style.touchAction = "none";
 
-  el.addEventListener("pointerdown", (e) => {
-    dragging = true;
-    moved = 0;
-    lastX = e.clientX;
-    lastY = e.clientY;
-    el.setPointerCapture(e.pointerId);
+  container.addEventListener("pointermove", (e) => {
+    const r = container.getBoundingClientRect();
+    const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    targetTiltX = -ny * MAX_TILT;
   });
-  el.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    moved += Math.abs(dx) + Math.abs(dy);
-    group.rotation.y += dx * 0.009;
-    group.rotation.x = Math.max(-0.55, Math.min(0.55, group.rotation.x + dy * 0.006));
-    lastX = e.clientX;
-    lastY = e.clientY;
+  container.addEventListener("click", () => {
+    window.open(INVITE, "_blank", "noopener,noreferrer");
   });
-  el.addEventListener("pointerup", (e) => {
-    dragging = false;
-    try { el.releasePointerCapture(e.pointerId); } catch (_) {}
-    if (moved < 8) window.open(INVITE, "_blank", "noopener,noreferrer");
-  });
-  el.addEventListener("pointercancel", () => { dragging = false; });
 
   const resize = () => {
     const w = container.clientWidth || 320;
@@ -116,21 +96,15 @@ export function createTzdDiscord3D(container) {
 
   let hover = false;
   container.addEventListener("pointerenter", () => { hover = true; });
-  container.addEventListener("pointerleave", () => { hover = false; });
+  container.addEventListener("pointerleave", () => { hover = false; targetTiltX = 0; });
 
   function tick() {
     requestAnimationFrame(tick);
-    if (!dragging) {
-      if (reduceMotion) {
-        group.rotation.y += (-0.28 - group.rotation.y) * 0.05;
-      } else {
-        const sway = -0.28 + 0.3 * Math.sin(performance.now() * 0.00075);
-        group.rotation.y += (sway - group.rotation.y) * 0.02;
-        group.rotation.x += (0 - group.rotation.x) * 0.02;
-      }
-    }
-    const target = hover ? 1.06 : 1.0;
-    group.scale.lerp(new THREE.Vector3(target, target, target), 0.08);
+    group.rotation.y = 0;
+    const tilt = reduceMotion ? 0 : targetTiltX;
+    group.rotation.x += (tilt - group.rotation.x) * 0.12;
+    const target = hover ? 1.04 : 1.0;
+    group.scale.lerp(new THREE.Vector3(target, target, target), 0.1);
     renderer.render(scene, camera);
   }
   tick();
