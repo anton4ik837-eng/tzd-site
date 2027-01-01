@@ -44,6 +44,7 @@ const I18N = {
       title: "Меньше шума.\nБольше игры.",
       lead: "Theme Zero Digit — сообщество вокруг osu!: играем, обсуждаем карты, проводим турниры и помогаем друг другу расти. Никакого мусора — только то, что действительно важно.",
       join: "Присоединиться",
+      join3d: "ПРИСОЕДИНИТЬСЯ",
       rules: "Смотреть правила",
       notes: [
         { title: "osu! OAuth", text: "Верификация профиля через официальный osu! OAuth." },
@@ -170,6 +171,7 @@ const I18N = {
       title: "Less noise.\nMore play.",
       lead: "Theme Zero Digit is an osu! community: we play, discuss maps, run tournaments and help each other improve. No clutter — only what actually matters.",
       join: "Join the server",
+      join3d: "JOIN",
       rules: "Read the rules",
       notes: [
         { title: "osu! OAuth", text: "Profile verification through official osu! OAuth." },

@@ -193,9 +193,38 @@
     renderPlans();
   }
 
+  function applyVideoLang() {
+    const video = $(".hero-video");
+    if (!video) return;
+    const sources = video.querySelectorAll("source[data-src-ru]");
+    let changed = false;
+    sources.forEach((source) => {
+      const next = lang === "en" ? source.dataset.srcEn : source.dataset.srcRu;
+      if (next && source.getAttribute("src") !== next) {
+        source.setAttribute("src", next);
+        changed = true;
+      }
+    });
+    const poster = lang === "en" ? video.dataset.posterEn : video.dataset.posterRu;
+    if (poster && video.getAttribute("poster") !== poster) video.setAttribute("poster", poster);
+    if (!changed) return;
+    const wasPlaying = !video.paused;
+    const time = video.currentTime || 0;
+    const target = lang;
+    video.load();
+    const restore = () => {
+      if (target !== lang) return;
+      try { if (time > 0.15) video.currentTime = Math.min(time, 24); } catch { /* источник мог ещё не загрузиться */ }
+      if (wasPlaying) video.play().catch(() => {});
+    };
+    if (video.readyState >= 1) restore();
+    else video.addEventListener("loadedmetadata", restore, { once: true });
+  }
+
   function render() {
     document.documentElement.lang = lang;
     renderStaticText();
+    applyVideoLang();
     renderNotes();
     renderStaff();
     renderHierarchy();
