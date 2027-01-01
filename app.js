@@ -382,7 +382,7 @@
     const wrap = $(".hero-video-wrap");
     const video = $(".hero-video");
     if (!wrap || !video) return;
-    const sync = () => wrap.classList.toggle("cta-active", video.currentTime >= 19);
+    const sync = () => wrap.classList.toggle("cta-active", video.currentTime >= 19.2);
     video.addEventListener("timeupdate", sync);
     video.addEventListener("seeked", sync);
     video.addEventListener("play", sync);
