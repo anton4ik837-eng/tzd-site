@@ -45,6 +45,10 @@ export function createTzdDiscord3D(container) {
     color: PINK, emissive: 0x4a0022, roughness: 0.3, metalness: 0.1,
   });
 
+  // Parts that tear sideways during idle glitch bursts (millimetres in model space).
+  const glitchParts = [];
+  const eyeParts = [];
+
   // Load the SolidCraft-authored monolithic rounded-square Discord tile
   const loader = new OBJLoader();
   loader.load(
@@ -62,6 +66,21 @@ export function createTzdDiscord3D(container) {
                                        transparent: true, opacity: 0.18 })
         );
         child.add(edges);
+        let amp = 0;
+        if (/^TZD_Clyde_Slice/.test(n)) amp = 5.0;
+        else if (/^TZD_Pink_Slash/.test(n)) amp = 3.4;
+        else if (/^TZD_Diag_Slash/.test(n)) amp = 2.4;
+        else if (/^TZD_Barcode/.test(n)) amp = 1.8;
+        if (amp) glitchParts.push({ mesh: child, baseX: child.position.x, amp });
+        if (n === "TZD_Eye_L" || n === "TZD_Eye_R") {
+          child.geometry.computeBoundingBox();
+          const bb = child.geometry.boundingBox;
+          eyeParts.push({
+            mesh: child,
+            baseY: child.position.y,
+            centerY: (bb.min.y + bb.max.y) / 2,
+          });
+        }
       });
       obj.position.set(0, 0, -7.7);
       group.add(obj);
@@ -108,14 +127,82 @@ export function createTzdDiscord3D(container) {
   let hover = false;
   container.addEventListener("pointerenter", () => { hover = true; });
 
+  const startedAt = performance.now() / 1000;
+  let nextBlinkAt = 2.4;
+  let blinkAt = -1;
+  let nextBurstAt = 1.5;
+  let burstAt = -1;
+  let burstId = 0;
+  let rotX = 0;
+  let rotY = 0;
+  let rotZ = 0;
+  const scaleTarget = new THREE.Vector3();
+  const DEG = THREE.MathUtils.degToRad;
+
   function tick() {
     requestAnimationFrame(tick);
-    const k = reduceMotion ? 0 : 0.12;
-    group.rotation.x += ((reduceMotion ? 0 : targetX) - group.rotation.x) * k;
-    group.rotation.y += ((reduceMotion ? 0 : targetY) - group.rotation.y) * k;
-    group.rotation.z += ((reduceMotion ? 0 : targetZ) - group.rotation.z) * k;
+    const now = performance.now() / 1000 - startedAt;
+
+    // Slow idle sway when nobody points at the tile; cursor tilt takes over on hover.
+    const idleX = Math.sin(now * 0.62 + 0.4) * DEG(2.2);
+    const idleY = Math.sin(now * 0.47) * DEG(3.4);
+    const idleZ = Math.sin(now * 0.55 + 1.1) * DEG(1.3);
+    const k = reduceMotion ? 0.25 : 0.12;
+    const rx = reduceMotion ? 0 : (hover ? targetX : idleX);
+    const ry = reduceMotion ? 0 : (hover ? targetY : idleY);
+    const rz = reduceMotion ? 0 : (hover ? targetZ : idleZ);
+    rotX += (rx - rotX) * k;
+    rotY += (ry - rotY) * k;
+    rotZ += (rz - rotZ) * k;
+
+    // Blink: Clyde's eyes squash for a couple of frames every few seconds.
+    let eyeScale = 1;
+    if (!reduceMotion) {
+      if (blinkAt < 0 && now >= nextBlinkAt) blinkAt = now;
+      if (blinkAt >= 0) {
+        const bt = now - blinkAt;
+        if (bt < 0.055) eyeScale = 0.12;
+        if (bt >= 0.12) { blinkAt = -1; nextBlinkAt = now + 2.6 + Math.random() * 3.6; }
+      }
+    }
+    for (const e of eyeParts) {
+      e.mesh.scale.y = eyeScale;
+      e.mesh.position.y = e.baseY + e.centerY * (1 - eyeScale);
+    }
+
+    // Periodic slice glitch: individual model parts shift sideways in hard
+    // steps for ~0.24 s, then snap back to the monolith.
+    if (!reduceMotion) {
+      if (burstAt < 0 && now >= nextBurstAt) { burstAt = now; burstId += 1; }
+      if (burstAt >= 0 && now - burstAt >= 0.24) {
+        burstAt = -1;
+        nextBurstAt = now + 2.8 + Math.random() * 2.6;
+      }
+    }
+    const glitching = burstAt >= 0;
+    let joltX = 0;
+    let joltY = 0;
+    let joltZ = 0;
+    for (let i = 0; i < glitchParts.length; i++) {
+      const p = glitchParts[i];
+      if (!glitching) { p.mesh.position.x = p.baseX; continue; }
+      const step = Math.floor((now - burstAt) * 24);
+      let h = (burstId * 7919 + i * 131 + step * 977) >>> 0;
+      h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0;
+      const r = (h % 1000) / 1000;
+      const dir = (i % 2 === 0) ? 1 : -1;
+      p.mesh.position.x = p.baseX + dir * p.amp * (0.35 + 0.65 * r);
+    }
+    if (glitching) {
+      const step = Math.floor((now - burstAt) * 24);
+      const g = ((burstId * 3571 + step * 7919) >>> 0) % 100;
+      joltZ = DEG((g / 100 - 0.5) * 2.4);
+      joltY = DEG(((g * 37) % 100 / 100 - 0.5) * 1.6);
+    }
+    group.rotation.set(rotX + joltX, rotY + joltY, rotZ + joltZ);
+
     const target = hover ? 1.04 : 1.0;
-    group.scale.lerp(new THREE.Vector3(target, target, target), 0.1);
+    group.scale.lerp(scaleTarget.set(target, target, target), 0.1);
     renderer.render(scene, camera);
   }
   tick();
